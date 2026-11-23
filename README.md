@@ -4,8 +4,6 @@
 
 Cross-platform setup for Linux, macOS, and Windows.
 
-<br clear="left" />
-
 ---
 
 ## Quick Start

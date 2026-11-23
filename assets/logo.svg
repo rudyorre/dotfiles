@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="dotfiles logo">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f2335"/>
+      <stop offset="100%" stop-color="#15161e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dcfff"/>
+      <stop offset="100%" stop-color="#7aa2f7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Minimal squircle container -->
+  <rect x="2" y="2" width="76" height="76" rx="18" fill="url(#bg)" stroke="#3b4261" stroke-width="1.5"/>
+
+  <!-- Geometric home tilde (~) -->
+  <path d="M 19 42 C 25 30, 33 30, 40 40 C 47 50, 55 50, 61 38"
+        fill="none" stroke="#c0caf5" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Single accent dot (.) -->
+  <circle cx="58" cy="56" r="4.5" fill="url(#accent)"/>
+</svg>

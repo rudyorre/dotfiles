@@ -1,15 +1,7 @@
 <div align="center">
-
-<img src="assets/banner.svg" alt="~/dotfiles banner" width="100%" />
-
-<br />
-
-![Linux](https://img.shields.io/badge/Linux-Ubuntu%20%2F%20Debian-E95420?style=flat-square&logo=ubuntu&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-Homebrew-000000?style=flat-square&logo=apple&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-PowerShell-0078D6?style=flat-square&logo=windows&logoColor=white)
-![Neovim](https://img.shields.io/badge/Neovim-0.12%2B-57A143?style=flat-square&logo=neovim&logoColor=white)
-![tmux](https://img.shields.io/badge/tmux-3.4%2B-1BB91F?style=flat-square&logo=tmux&logoColor=white)
-
+  <img src="assets/logo.svg" alt="dotfiles" width="64" height="64" />
+  <h3>dotfiles</h3>
+  <p>Cross-platform setup for Linux, macOS, and Windows — Neovim, tmux, Git, and shell.</p>
 </div>
 
 ---
@@ -62,7 +54,7 @@ git clone git@github.com:rudyorre/dotfiles.git "$HOME\dotfiles"
 ```text
 dotfiles/
 ├── assets/
-│   └── banner.svg          # Custom TokyoNight SVG header banner
+│   └── logo.svg            # Minimal ~ + dot SVG mark
 ├── install.sh              # Idempotent Linux/macOS bootstrap (packages + symlinks + shell hook)
 ├── install.ps1             # Windows PowerShell symlink bootstrap
 ├── nvim/                   # Neovim config (kickstart.nvim + lockfile)

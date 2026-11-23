@@ -1,8 +1,10 @@
-<div align="center">
-  <img src="assets/logo.svg" alt="R — dotfiles" width="84" />
-  <h3>dotfiles</h3>
-  <p>Cross-platform setup for Linux, macOS, and Windows — Neovim, tmux, Git, and shell.</p>
-</div>
+<img src="assets/logo.svg" alt="R — dotfiles" align="left" width="76" />
+
+### dotfiles
+
+Cross-platform setup for Linux, macOS, and Windows — Neovim, tmux, Git, and shell.
+
+<br clear="left" />
 
 ---
 

@@ -2,7 +2,7 @@
 
 ### dotfiles
 
-Cross-platform setup for Linux, macOS, and Windows — Neovim, tmux, Git, and shell.
+Cross-platform setup for Linux, macOS, and Windows.
 
 <br clear="left" />
 

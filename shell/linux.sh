@@ -5,10 +5,9 @@ if ! command -v fd >/dev/null 2>&1 && command -v fdfind >/dev/null 2>&1; then
   alias fd='fdfind'
 fi
 
-# Tailscale in-browser SSH (xterm.js) connects with plain TERM=xterm and no COLORTERM.
-# Upgrade to 256-color/truecolor (xterm.js supports both) and enable lightweight Neovim mode.
+# Browser SSH terminals (e.g. Tailscale web SSH / xterm.js) often connect with plain TERM=xterm
+# and no COLORTERM, even though they support 24-bit TrueColor.
 if [ "${TERM:-}" = "xterm" ]; then
   export TERM="xterm-256color"
   export COLORTERM="truecolor"
-  export NVIM_LITE=1
 fi

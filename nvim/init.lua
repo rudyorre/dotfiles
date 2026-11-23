@@ -101,21 +101,15 @@ do
   -- Set to true if you have a Nerd Font installed and selected in the terminal
   vim.g.have_nerd_font = false
 
-  -- Lightweight mode for browser-based SSH terminals (auto-set by shell/linux.sh when TERM=xterm)
-  vim.g.nvim_lite = vim.env.NVIM_LITE == '1'
-
   -- [[ Setting options ]]
   --  See `:help vim.o`
   -- NOTE: You can change these options as you wish!
   --  For more options, you can see `:help option-list`
 
-  -- Always enable 24-bit TrueColor (fixes washed-out colors over browser SSH / xterm.js)
-  vim.o.termguicolors = true
-
   -- Make line numbers default
   vim.o.number = true
-  -- Enable relative line numbers to help with jumping (disabled in lite mode to reduce gutter redraws)
-  vim.o.relativenumber = not vim.g.nvim_lite
+  -- Enable relative line numbers to help with jumping
+  vim.o.relativenumber = true
 
   -- Enable mouse mode, can be useful for resizing splits for example!
   vim.o.mouse = 'a'
@@ -142,8 +136,8 @@ do
   -- Keep signcolumn on by default
   vim.o.signcolumn = 'yes'
 
-  -- Decrease update time (relaxed slightly in lite mode to cut idle redraws)
-  vim.o.updatetime = vim.g.nvim_lite and 500 or 250
+  -- Decrease update time
+  vim.o.updatetime = 250
 
   -- Decrease mapped sequence wait time
   vim.o.timeoutlen = 300
@@ -166,11 +160,8 @@ do
   -- Preview substitutions live, as you type!
   vim.o.inccommand = 'split'
 
-  -- Show which line your cursor is on (disabled in lite mode to avoid full-line repaints on j/k)
-  vim.o.cursorline = not vim.g.nvim_lite
-
-  -- Limit syntax highlighting column width in lite mode so long lines don't stall browser repaints
-  if vim.g.nvim_lite then vim.o.synmaxcol = 200 end
+  -- Show which line your cursor is on
+  vim.o.cursorline = true
 
   -- Minimal number of screen lines to keep above and below the cursor.
   vim.o.scrolloff = 10
@@ -610,7 +601,7 @@ do
   vim.keymap.set('n', '<leader>/', function()
     -- You can pass additional configuration to Telescope to change the theme, layout, etc.
     builtin.current_buffer_fuzzy_find(require('telescope.themes').get_dropdown {
-      winblend = vim.g.nvim_lite and 0 or 10,
+      winblend = 10,
       previewer = false,
     })
   end, { desc = '[/] Fuzzily search in current buffer' })
@@ -664,9 +655,9 @@ do
   -- If you're wondering about lsp vs treesitter, you can check out the wonderfully
   -- and elegantly composed help section, `:help lsp-vs-treesitter`
 
-  -- Useful status updates for LSP (skip spinner animations in lite mode to avoid continuous redraws)
+  -- Useful status updates for LSP.
   vim.pack.add { gh 'j-hui/fidget.nvim' }
-  if not vim.g.nvim_lite then require('fidget').setup {} end
+  require('fidget').setup {}
 
   --  This function gets run when an LSP attaches to a particular buffer.
   --    That is to say, every time a new file is opened that is associated with
@@ -703,7 +694,7 @@ do
       --
       -- When you move your cursor, the highlights will be cleared (the second autocommand).
       local client = vim.lsp.get_client_by_id(event.data.client_id)
-      if not vim.g.nvim_lite and client and client:supports_method('textDocument/documentHighlight', event.buf) then
+      if client and client:supports_method('textDocument/documentHighlight', event.buf) then
         local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
         vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
           buffer = event.buf,

@@ -1,0 +1,10 @@
+# Ubuntu / Debian base packages for devbox + Neovim kickstart
+git
+curl
+unzip
+build-essential
+tmux
+ripgrep
+fd-find
+jq
+xclip

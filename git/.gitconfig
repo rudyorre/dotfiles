@@ -1,0 +1,37 @@
+[user]
+	name = Rudy Orre
+	email = rudyorre@gmail.com
+
+[init]
+	defaultBranch = main
+
+[core]
+	editor = nvim
+	autocrlf = input
+
+[pull]
+	rebase = false
+
+[fetch]
+	prune = true
+
+[diff]
+	colorMoved = zebra
+
+[merge]
+	conflictstyle = zdiff3
+
+[push]
+	autoSetupRemote = true
+
+[alias]
+	st = status -sb
+	co = checkout
+	sw = switch
+	br = branch
+	lg = log --oneline --graph --decorate -n 20
+	last = log -1 HEAD --stat
+
+# Machine-specific overrides (e.g. gh credential helpers, work email)
+[include]
+	path = ~/.gitconfig.local

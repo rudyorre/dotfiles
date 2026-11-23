@@ -1,0 +1,10 @@
+# macOS Homebrew packages
+brew "neovim"
+brew "tmux"
+brew "ripgrep"
+brew "fd"
+brew "fzf"
+brew "tree-sitter-cli"
+brew "git"
+brew "gh"
+brew "jq"

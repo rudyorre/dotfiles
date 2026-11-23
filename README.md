@@ -104,7 +104,7 @@ dotfiles/
 | `:Mason` | Install & manage LSP servers and formatters |
 | `:lua vim.pack.update()` | Update all Neovim plugins |
 
-### tmux (`prefix` = `Ctrl-b`)
+### tmux (`prefix` = `Ctrl-Space`)
 
 | Keybind | Action |
 | :--- | :--- |

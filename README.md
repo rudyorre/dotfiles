@@ -70,8 +70,11 @@ dotfiles/
 ├── shell/
 │   ├── init.sh             # Entrypoint sourced by ~/.bashrc and ~/.zshrc
 │   ├── common.sh           # Shared PATH, EDITOR, aliases, fzf keybindings
+│   ├── motd.sh             # Minimal colored SSH login banner + live stats
 │   ├── linux.sh            # Linux-only tweaks
 │   └── macos.sh            # macOS-only tweaks (Homebrew env)
+├── terminfo/
+│   └── xterm-ghostty.terminfo  # Compiled into ~/.terminfo for Ghostty over SSH
 ├── packages/
 │   ├── apt.txt             # Ubuntu/Debian base packages
 │   └── Brewfile            # macOS Homebrew packages

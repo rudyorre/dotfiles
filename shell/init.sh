@@ -18,3 +18,12 @@ esac
 
 # Optional machine-local overrides (not tracked in git)
 [ -f "$HOME/.shell_local" ] && . "$HOME/.shell_local"
+
+# Manual trigger alias for startup banner
+alias motd='bash "$DOTFILES/shell/motd.sh"'
+
+# Show minimal startup banner once on SSH login (outside tmux)
+if [ -n "${SSH_CONNECTION:-}" ] && [ -z "${TMUX:-}" ] && [ -z "${DOTFILES_MOTD_SHOWN:-}" ]; then
+  export DOTFILES_MOTD_SHOWN=1
+  [ -f "$DOTFILES/shell/motd.sh" ] && bash "$DOTFILES/shell/motd.sh"
+fi

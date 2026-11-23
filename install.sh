@@ -158,7 +158,19 @@ elif [ "$OS" = "Linux" ] && [ -d "$HOME/.config/Code/User" ]; then
   link_path "$DOTFILES/vscode/settings.json" "$HOME/.config/Code/User/settings.json"
 fi
 
-# --- 4. Shell hooks ---
+# --- 4. Terminfo (Ghostty SSH support, user-local ~/.terminfo) ---
+if command -v tic >/dev/null 2>&1 && [ -f "$DOTFILES/terminfo/xterm-ghostty.terminfo" ]; then
+  tic -x "$DOTFILES/terminfo/xterm-ghostty.terminfo"
+  info "Compiled terminfo: xterm-ghostty (~/.terminfo)"
+fi
+
+# Silence verbose OS login MOTD on Linux so custom shell/motd.sh shines cleanly
+if [ "$OS" = "Linux" ] && [ ! -f "$HOME/.hushlogin" ]; then
+  touch "$HOME/.hushlogin"
+  info "Created ~/.hushlogin"
+fi
+
+# --- 5. Shell hooks ---
 if [ -f "$HOME/.bashrc" ] || [ -n "${BASH_VERSION:-}" ]; then
   ensure_shell_hook "$HOME/.bashrc"
 fi

@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/logo.svg" alt="dotfiles" width="64" height="64" />
+  <img src="assets/logo.svg" alt="R — dotfiles" width="84" />
   <h3>dotfiles</h3>
   <p>Cross-platform setup for Linux, macOS, and Windows — Neovim, tmux, Git, and shell.</p>
 </div>
@@ -54,7 +54,7 @@ git clone git@github.com:rudyorre/dotfiles.git "$HOME\dotfiles"
 ```text
 dotfiles/
 ├── assets/
-│   └── logo.svg            # Minimal ~ + dot SVG mark
+│   └── logo.svg            # Two-tone shadow R logo (Matcha/Phosphor)
 ├── install.sh              # Idempotent Linux/macOS bootstrap (packages + symlinks + shell hook)
 ├── install.ps1             # Windows PowerShell symlink bootstrap
 ├── nvim/                   # Neovim config (kickstart.nvim + lockfile)

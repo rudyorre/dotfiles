@@ -1,9 +1,8 @@
 <div align="center">
 
-# `~/dotfiles`
+<img src="assets/banner.svg" alt="~/dotfiles banner" width="100%" />
 
-**Cross-platform dev environment for Linux, macOS, and Windows.**  
-Simple scripts. Clean symlinks. Zero framework lock-in.
+<br />
 
 ![Linux](https://img.shields.io/badge/Linux-Ubuntu%20%2F%20Debian-E95420?style=flat-square&logo=ubuntu&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-Homebrew-000000?style=flat-square&logo=apple&logoColor=white)
@@ -62,6 +61,8 @@ git clone git@github.com:rudyorre/dotfiles.git "$HOME\dotfiles"
 
 ```text
 dotfiles/
+├── assets/
+│   └── banner.svg          # Custom TokyoNight SVG header banner
 ├── install.sh              # Idempotent Linux/macOS bootstrap (packages + symlinks + shell hook)
 ├── install.ps1             # Windows PowerShell symlink bootstrap
 ├── nvim/                   # Neovim config (kickstart.nvim + lockfile)

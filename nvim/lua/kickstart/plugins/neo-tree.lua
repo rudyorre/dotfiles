@@ -11,6 +11,10 @@ vim.keymap.set('n', '\\', '<Cmd>Neotree reveal<CR>', { desc = 'NeoTree reveal', 
 vim.keymap.set('n', '<leader>e', '<Cmd>Neotree toggle<CR>', { desc = 'Toggle file [E]xplorer', silent = true })
 
 require('neo-tree').setup {
+  window = {
+    position = 'right',
+    width = 32,
+  },
   filesystem = {
     follow_current_file = { enabled = true },
     hijack_netrw_behavior = 'open_default',

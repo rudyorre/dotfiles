@@ -14,7 +14,6 @@
     "editor.rulers": [
         80, 100
     ],
-    "vscode-bard.cookie": "__Secure-1PSID:\"fAiWOPiX83OuWI0iu4owk196YvqSlMFZELnNtZL3bOqfl0XvPzaibJob4eFM768z7pTNyg.\"",
     "console-ninja.predictiveLoggingEnabled": false,
     "explorer.confirmDelete": false,
     "github.copilot.advanced": {},

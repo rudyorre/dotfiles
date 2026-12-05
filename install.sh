@@ -101,6 +101,44 @@ install_nvim_linux() {
   info "Installed: $("$HOME/.local/bin/nvim" --version | head -n1)"
 }
 
+install_gws_linux() {
+  local gws_arch
+  case "$ARCH" in
+    x86_64|amd64) gws_arch="x86_64" ;;
+    aarch64|arm64) gws_arch="aarch64" ;;
+    *) warn "Unsupported Linux arch for gws binary: $ARCH"; return 0 ;;
+  esac
+
+  local existing=""
+  if command -v gws >/dev/null 2>&1; then
+    existing="$(command -v gws)"
+  elif [ -x "$HOME/.local/bin/gws" ]; then
+    existing="$HOME/.local/bin/gws"
+  fi
+  if [ -n "$existing" ]; then
+    info "gws already installed ($("$existing" --version 2>/dev/null | sed -n '1p'))"
+    return 0
+  fi
+
+  local asset="google-workspace-cli-${gws_arch}-unknown-linux-gnu.tar.gz"
+  local base_url="https://github.com/googleworkspace/cli/releases/latest/download"
+  info "Installing latest gws for linux-${gws_arch} into ~/.local/bin..."
+  mkdir -p "$HOME/.local/bin"
+  (
+    tmpdir="$(mktemp -d)"
+    trap 'rm -rf "$tmpdir"' EXIT
+    curl -fsSL "${base_url}/${asset}" -o "$tmpdir/$asset"
+    curl -fsSL "${base_url}/${asset}.sha256" -o "$tmpdir/${asset}.sha256"
+    if command -v sha256sum >/dev/null 2>&1; then
+      (cd "$tmpdir" && sha256sum -c "${asset}.sha256" >/dev/null)
+    fi
+    tar -xzf "$tmpdir/$asset" -C "$tmpdir"
+    bin="$(find "$tmpdir" -type f -name gws -print -quit)"
+    install -m 755 "$bin" "$HOME/.local/bin/gws"
+  )
+  info "Installed: $("$HOME/.local/bin/gws" --version | sed -n '1p')"
+}
+
 install_packages_linux() {
   if command -v apt-get >/dev/null 2>&1 && [ -f "$DOTFILES/packages/apt.txt" ]; then
     local pkgs
@@ -118,6 +156,7 @@ install_packages_linux() {
   fi
 
   install_nvim_linux
+  install_gws_linux
 }
 
 install_packages_macos() {

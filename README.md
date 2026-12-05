@@ -44,7 +44,7 @@ git clone git@github.com:rudyorre/dotfiles.git "$HOME\dotfiles"
 | **tmux** | [`tmux/tmux.conf`](tmux/tmux.conf) | `~/.config/tmux/tmux.conf` | Truecolor, Neovim-friendly `escape-time`, vi copy mode, TokyoNight status bar |
 | **Git** | [`git/.gitconfig`](git/.gitconfig) | `~/.gitconfig` | Sane defaults & aliases; automatically preserves machine overrides in `~/.gitconfig.local` |
 | **Shell** | [`shell/`](shell/) | Sourced from `~/.bashrc` / `~/.zshrc` | Shared PATH, `EDITOR=nvim`, aliases, `fzf` integration, OS-specific hooks |
-| **Packages** | [`packages/`](packages/) | `apt.txt` / `Brewfile` | Ubuntu/Debian `apt` + latest Neovim binary on Linux; Homebrew bundle on macOS |
+| **Packages** | [`packages/`](packages/) | `apt.txt` / `Brewfile` | Ubuntu/Debian `apt` + latest Neovim & `gws` binaries on Linux; Homebrew bundle on macOS |
 | **VS Code** | [`vscode/settings.json`](vscode/settings.json) | VS Code User `settings.json` | Linked automatically only if VS Code is already installed |
 
 ---
@@ -123,3 +123,4 @@ Anything machine-specific (work emails, credential helpers, private env vars) st
 
 - **Git:** `~/.gitconfig.local` (automatically populated from your pre-existing `~/.gitconfig` on first install)
 - **Shell:** `~/.shell_local` (sourced automatically at the end of `shell/init.sh`)
+- **Google Workspace CLI (`gws`):** OAuth client and encrypted tokens stay untracked in `~/.config/gws/` (save Desktop OAuth JSON to `~/.config/gws/client_secret.json`, then run `gws auth login --scopes https://www.googleapis.com/auth/tasks`)

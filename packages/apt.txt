@@ -1,4 +1,4 @@
-# Ubuntu / Debian base packages for devbox + Neovim kickstart
+# Ubuntu / Debian base packages for devbox + Neovim kickstart + headless Chromium
 git
 curl
 unzip
@@ -8,3 +8,5 @@ ripgrep
 fd-find
 jq
 xclip
+libcairo2
+libpango-1.0-0

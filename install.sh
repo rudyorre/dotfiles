@@ -136,13 +136,72 @@ install_gws_linux() {
     bin="$(find "$tmpdir" -type f -name gws -print -quit)"
     install -m 755 "$bin" "$HOME/.local/bin/gws"
   )
-  info "Installed: $("$HOME/.local/bin/gws" --version | sed -n '1p')"
+  info "Installed: $("$HOME/.local/bin/gws" --version 2>/dev/null | sed -n '1p')"
+}
+
+install_gh_linux() {
+  local gh_arch
+  case "$ARCH" in
+    x86_64|amd64) gh_arch="amd64" ;;
+    aarch64|arm64) gh_arch="arm64" ;;
+    *) warn "Unsupported Linux arch for gh binary: $ARCH"; return 0 ;;
+  esac
+
+  # Ubuntu's apt gh (<= 2.45) breaks on sunsetted Projects (classic) projectCards; require >= 2.55.
+  local existing=""
+  if [ -x "$HOME/.local/bin/gh" ]; then
+    existing="$HOME/.local/bin/gh"
+  elif command -v gh >/dev/null 2>&1; then
+    existing="$(command -v gh)"
+  fi
+  if [ -n "$existing" ]; then
+    local ver major minor
+    ver="$("$existing" --version 2>/dev/null | sed -nE '1s/^gh version ([0-9]+)\.([0-9]+).*/\1 \2/p')"
+    read -r major minor <<< "$ver"
+    if [ "${major:-0}" -gt 2 ] || { [ "${major:-0}" -eq 2 ] && [ "${minor:-0}" -ge 55 ]; }; then
+      info "gh already up to date ($("$existing" --version 2>/dev/null | sed -n '1p'))"
+      return 0
+    fi
+  fi
+
+  local tag ver asset sums base_url
+  tag="$(curl -fsSL https://api.github.com/repos/cli/cli/releases/latest | sed -nE 's/.*"tag_name":[[:space:]]*"([^"]+)".*/\1/p' | head -n1)"
+  if [ -z "$tag" ]; then
+    warn "Could not resolve latest gh release tag; skipping gh install"
+    return 0
+  fi
+  ver="${tag#v}"
+  asset="gh_${ver}_linux_${gh_arch}.tar.gz"
+  sums="gh_${ver}_checksums.txt"
+  base_url="https://github.com/cli/cli/releases/download/${tag}"
+
+  info "Installing latest gh (${tag}) for linux-${gh_arch} into ~/.local/bin..."
+  mkdir -p "$HOME/.local/bin"
+  (
+    tmpdir="$(mktemp -d)"
+    trap 'rm -rf "$tmpdir"' EXIT
+    curl -fsSL "${base_url}/${asset}" -o "$tmpdir/$asset"
+    curl -fsSL "${base_url}/${sums}" -o "$tmpdir/$sums"
+    if command -v sha256sum >/dev/null 2>&1; then
+      (cd "$tmpdir" && grep " ${asset}$" "$sums" | sha256sum -c - >/dev/null)
+    fi
+    tar -xzf "$tmpdir/$asset" -C "$tmpdir"
+    install -m 755 "$tmpdir/gh_${ver}_linux_${gh_arch}/bin/gh" "$HOME/.local/bin/gh"
+  )
+  info "Installed: $("$HOME/.local/bin/gh" --version 2>/dev/null | sed -n '1p')"
 }
 
 install_packages_linux() {
   if command -v apt-get >/dev/null 2>&1 && [ -f "$DOTFILES/packages/apt.txt" ]; then
-    local pkgs
+    local pkgs cups_pkg=""
     pkgs="$(grep -Ev '^\s*(#|$)' "$DOTFILES/packages/apt.txt" | tr '\n' ' ')"
+    # Ubuntu 24.04 renamed libcups2 -> libcups2t64 (needed by Playwright Chromium).
+    if apt-cache show libcups2t64 >/dev/null 2>&1; then
+      cups_pkg="libcups2t64"
+    elif apt-cache show libcups2 >/dev/null 2>&1; then
+      cups_pkg="libcups2"
+    fi
+    pkgs="$pkgs $cups_pkg"
     if [ "$(id -u)" -eq 0 ]; then
       info "Installing apt packages..."
       apt-get update -qq && apt-get install -y $pkgs
@@ -156,6 +215,7 @@ install_packages_linux() {
   fi
 
   install_nvim_linux
+  install_gh_linux
   install_gws_linux
 }
 
@@ -215,6 +275,12 @@ if [ -f "$HOME/.bashrc" ] || [ -n "${BASH_VERSION:-}" ]; then
 fi
 if [ -f "$HOME/.zshrc" ] || command -v zsh >/dev/null 2>&1; then
   ensure_shell_hook "$HOME/.zshrc"
+fi
+
+# --- 6. Personal agent skills & rules (optional; managed in rudyorre/agents) ---
+if [ -x "$HOME/agents/install.sh" ]; then
+  info "Linking personal agent skills & rules from ~/agents..."
+  "$HOME/agents/install.sh" || warn "agents/install.sh returned non-zero (no harnesses installed yet?)"
 fi
 
 info "Done! Restart your shell (or run: source ~/.bashrc) and launch 'nvim'."

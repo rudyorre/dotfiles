@@ -44,7 +44,7 @@ git clone git@github.com:rudyorre/dotfiles.git "$HOME\dotfiles"
 | **tmux** | [`tmux/tmux.conf`](tmux/tmux.conf) | `~/.config/tmux/tmux.conf` | Truecolor, Neovim-friendly `escape-time`, vi copy mode, TokyoNight status bar |
 | **Git** | [`git/.gitconfig`](git/.gitconfig) | `~/.gitconfig` | Sane defaults & aliases; automatically preserves machine overrides in `~/.gitconfig.local` |
 | **Shell** | [`shell/`](shell/) | Sourced from `~/.bashrc` / `~/.zshrc` | Shared PATH, `EDITOR=nvim`, aliases, `fzf` integration, OS-specific hooks |
-| **Packages** | [`packages/`](packages/) | `apt.txt` / `Brewfile` | Ubuntu/Debian `apt` + latest Neovim & `gws` binaries on Linux; Homebrew bundle on macOS |
+| **Packages** | [`packages/`](packages/) | `apt.txt` / `Brewfile` | Ubuntu/Debian `apt` + latest Neovim, `gh`, & `gws` binaries on Linux; Homebrew bundle on macOS |
 | **VS Code** | [`vscode/settings.json`](vscode/settings.json) | VS Code User `settings.json` | Linked automatically only if VS Code is already installed |
 
 ---

@@ -35,6 +35,9 @@ alias ta='tmux attach -t'
 alias tl='tmux list-sessions'
 alias tn='tmux new -s'
 
+# Agent rules & skills sync (rudyorre/agents)
+alias sync-agents='~/agents/install.sh --sync'
+
 # fzf shell integration (Ctrl-R history, Ctrl-T files, Alt-C cd)
 if command -v fzf >/dev/null 2>&1; then
   if [ -n "${BASH_VERSION:-}" ]; then
